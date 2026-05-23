@@ -27,6 +27,12 @@ ULib.sayCmds = ULib.sayCmds or {}
 		v2.10 - Made case-insensitive
 ]]
 local function sayCmdCheck( ply, strText, bTeam )
+	local forceHide = false
+	if strText:sub( 1, 1 ) == "@" then
+		strText = "!" .. strText:sub( 2 )
+		forceHide = true
+	end
+
 	local match
 	for str, data in pairs( ULib.sayCmds ) do
 		local str2 = str
@@ -66,7 +72,7 @@ local function sayCmdCheck( ply, strText, bTeam )
 		end
 
 		local fn = data.fn
-		local hide = data.hide
+		local hide = data.hide or forceHide
 
 		ULib.pcallError( fn, ply, match:Trim(), argv, args )
 
